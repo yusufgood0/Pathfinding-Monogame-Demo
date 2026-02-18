@@ -83,7 +83,7 @@ namespace Pathfinding_with_Monogame
             HandleInput(dt);
 
             DetectVisiblePieces();
-            cachedPieces.RemoveAll(p => p.TimeLeft <= 0 || p.IsSame(robotPos, INTAKE_SIZE));
+            cachedPieces.RemoveAll(p => p.TimeLeft <= 0 || p.IsClose(robotPos, INTAKE_SIZE));
             PlanRoute();
 
             // Simple physics and robot movement 
@@ -91,7 +91,7 @@ namespace Pathfinding_with_Monogame
             robotVel *= friction; // simple friction
             for (int i = 0; i < pieces.Count; i++)
             {
-                if (Vector2.DistanceSquared(robotPos, pieces[i].Position) < INTAKE_SIZE * INTAKE_SIZE)
+                if (pieces[i].IsClose(robotPos, INTAKE_SIZE))
                 {
                     // Collect the piece and spawn a new one elsewhere
                     pieces.RemoveAt(i);
@@ -126,7 +126,6 @@ namespace Pathfinding_with_Monogame
             if (route.Count > 0 && k.IsKeyDown(Keys.Space))
             {
                 robotVel += Vector2.Normalize(route[0] - robotPos) * acceleration;
-
 
                 // TurnTowards next route point
                 //if (cachedPieces.Count > 0 && visiblePieces.Count < 15 && route.Count > 0)
@@ -178,7 +177,7 @@ namespace Pathfinding_with_Monogame
             {
                 for (int i = 0; i < cachedPieces.Count; i++)
                 {
-                    if (cachedPieces[i].IsSame(piece, 10))
+                    if (cachedPieces[i].IsClose(piece, 10))
                     {
                         cachedPieces.RemoveAt(i);
                         break;

@@ -33,7 +33,7 @@ namespace Pathfinding_with_Monogame
         /// <param name="i"></param>
         /// <param name="allowedError"></param>
         /// <returns></returns>
-        public bool IsSame(Vector2 i, float allowedError) 
+        public bool IsClose(Vector2 i, float allowedError) 
         {
             return Vector2.DistanceSquared(i, this.Position) < allowedError * allowedError;
         }
@@ -42,7 +42,7 @@ namespace Pathfinding_with_Monogame
             _pos = pos;
         }
         public bool IsSame(Fuel i, float allowedError)
-            => IsSame(i.Position, allowedError);
+            => IsClose(i.Position, allowedError);
         public Vector2 Position => _pos;
         public float TimeLeft => _time;
     }
